@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Secrets and local configuration: never publish
+.env
+.env.*
+*.key
+*.pem
+secrets/
+.streamlit/secrets.toml
+
+# Real financial documents and exports: never publish
+*.pdf
+*.xlsx
+*.xls
+*.csv
+uploads/
+private/
+
+# Python leftovers (no source code in this showcase)
+__pycache__/
+*.pyc
+.venv/
+venv/
