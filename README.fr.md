@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="AnaDeal Fin, des PDF financiers aux données vérifiées et prêtes à analyser" width="100%">
+  <img src="assets/banner-fr.jpg" alt="AnaDeal, analyse et valorisation : des états financiers à la note d'analyse et de valorisation" width="100%">
 </p>
 
 <p align="center">
@@ -7,208 +7,144 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/statut-prototype%20V0.2-E0A83A?style=flat-square" alt="Statut : prototype V0.2">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-0B1626?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Streamlit-application%20web-0B1626?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/pandas-donn%C3%A9es-0B1626?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
-  <img src="https://img.shields.io/badge/OpenCV-d%C3%A9tection%20de%20tableaux-0B1626?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV">
-  <img src="https://img.shields.io/badge/Excel-export%20en%20formules-0B1626?style=flat-square" alt="Excel">
+  <img src="https://img.shields.io/badge/statut-en%20d%C3%A9veloppement%20(V0.3)-C9A227?style=flat-square" alt="Statut : en développement, V0.3">
+  <img src="https://img.shields.io/badge/Python-3.13-0B1422?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Streamlit-application%20web-0B1422?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/tests-186%20automatis%C3%A9s-0B1422?style=flat-square" alt="186 tests automatisés">
+  <img src="https://img.shields.io/badge/traitement-100%25%20local-0B1422?style=flat-square" alt="Traitement 100 % local">
   <img src="https://img.shields.io/badge/code%20source-priv%C3%A9-5B6B80?style=flat-square" alt="Code source privé">
 </p>
 
-# AnaDeal Fin
+# AnaDeal
 
-**AnaDeal Fin est un projet personnel : une application d'analyse financière qui transforme les liasses fiscales françaises (PDF) en données structurées et vérifiées, en contrôles de cohérence, en premiers indicateurs financiers et en modèle Excel piloté par des formules.**
+**AnaDeal est une application d'analyse financière et de valorisation. Elle lit les états financiers d'une entreprise, les contrôle, les analyse, les compare à son secteur et au marché, valorise l'entreprise, puis rédige le tout sous forme de livrables professionnels : un modèle Excel, une présentation PowerPoint et une note d'analyse A4.**
 
-Elle automatise la partie répétitive de l'analyse financière (ressaisie des chiffres, vérification des totaux) tout en laissant la main à l'analyste : chaque montant est relié à sa source, et toute lecture incertaine est signalée plutôt que devinée.
+C'est un projet professionnel que je construis seul, **Cédric Senah**. L'idée vient de mon expérience en analyse financière : les premières heures de chaque dossier partent dans la ressaisie des comptes, la reconstruction des mêmes tableaux et la vérification des totaux, avant que la vraie réflexion commence. AnaDeal automatise cette partie et laisse le jugement à l'analyste.
 
-> **Ce qui fonctionne aujourd'hui :** lecture des liasses en PDF natif (formulaires 2050 à 2053), rattachement aux codes Cerfa, 24 contrôles de cohérence, indicateurs, export Excel.
-> **Ce qui est expérimental :** les PDF scannés (OCR). **Ce qui est prévu :** tout ce qui figure dans la [feuille de route](#feuille-de-route).
+> **Pour qui.** D'abord pour les **étudiants et jeunes diplômés en finance** qui veulent apprendre et pratiquer l'analyse financière et la valorisation sur des comptes au format réel : chaque étape est visible, chaque chiffre reste une formule vivante dans Excel, et le commentaire rédigé explique le raisonnement. Ensuite, un jour, pour les **professionnels** : analystes crédit et leasing, transaction services, corporate finance, experts‑comptables et investisseurs.
 
 ---
 
 ## Sommaire
-[Proposition de valeur](#proposition-de-valeur) · [Le problème métier](#le-problème-métier) · [Fonctionnalités](#fonctionnalités-développées) · [Captures d'écran](#captures-décran) · [Exemple de processus](#exemple-de-processus-danalyse) · [Technologies](#technologies-utilisées) · [Architecture](#architecture-simplifiée) · [État actuel](#état-actuel-du-développement) · [Feuille de route](#feuille-de-route) · [Le développeur](#présentation-du-développeur) · [Contact](#contact)
+[Ce que fait AnaDeal](#ce-que-fait-anadeal) · [Captures](#captures) · [Fonctionnement](#fonctionnement) · [Principes](#principes-de-conception) · [Technologies](#technologies) · [État](#état-actuel) · [Feuille de route](#feuille-de-route) · [Qui suis-je](#qui-suis-je) · [Contact](#contact)
 
 ---
 
-## Proposition de valeur
+## Ce que fait AnaDeal
 
-| Pour l'analyste | Ce qu'apporte AnaDeal Fin |
+| Étape | Ce que fait AnaDeal |
 |---|---|
-| **Rapidité** | Les montants des quatre principaux formulaires de la liasse sont lus automatiquement au lieu d'être ressaisis. |
-| **Fiabilité** | 24 contrôles de cohérence comptable s'exécutent avant tout calcul. Un chiffre mal lu fait échouer un total et se repère aussitôt. |
-| **Traçabilité** | Chaque montant est relié à son code officiel et à sa page, et surligné sur le document d'origine. |
-| **Maîtrise** | Les lectures incertaines sont signalées, affichées à côté de l'extrait du PDF et corrigeables ; tout se recalcule immédiatement. |
-| **Livrable exploitable** | L'export Excel fonctionne entièrement en formules : modifiez une donnée, et le bilan, le compte de résultat, les contrôles et les ratios se mettent à jour. |
+| **Lire** | Lit les liasses fiscales, les états financiers les plus normalisés pour les PME françaises (formulaires 2050 à 2053 et 2033 du régime simplifié), natives ou scannées, sur l'exercice et l'exercice précédent. Les rapports annuels en format libre sont la prochaine étape. |
+| **Contrôler** | Relie chaque montant à sa ligne source, puis vérifie les sous‑totaux, l'égalité actif = passif et le résultat avant tout calcul. Un montant non lu reste *n.d.*, jamais un zéro silencieux. |
+| **Analyser** | Soldes intermédiaires de gestion avec EBE et EBITDA distincts, bilan fonctionnel, BFR (DSO, DIO, DPO, cycle de conversion du cash), dette nette et dette nette ajustée, passage de l'EBITDA au flux de trésorerie, qualité des résultats, ratios. |
+| **Comparer** | Situe l'entreprise dans les quartiles de son secteur (données Banque de France par code NAF), utilise les bêtas sectoriels et les données de marché (taux BCE, prime de risque Damodaran), chaque donnée datée et sourcée. Récupère la fiche d'identité publique de l'entreprise (siège, forme juridique, dirigeants, comptes déposés) dans le répertoire officiel. |
+| **Valoriser** | Multiples d'EBITDA, DCF sur cinq ans avec table de sensibilité, actif net comptable en plancher, et fourchette de valeur des titres. |
+| **Livrer** | Un modèle Excel en formules (15 onglets), une présentation PowerPoint de 17 diapositives et une note d'analyse A4 en PDF, avec un commentaire rédigé pour chaque section : messages clés, points de vigilance et diligences recommandées. |
 
-## Le problème métier
+## Captures
 
-En analyse crédit, en crédit‑bail, en Transaction Services ou en Corporate Finance, les premières heures d'un dossier sont souvent consacrées à un travail à faible valeur ajoutée : ressaisir les états financiers depuis un PDF, reconstruire le bilan et le compte de résultat, puis vérifier que les totaux tombent juste.
+> Tous les visuels ci‑dessous viennent de l'application réelle, exécutée en local sur une **société fictive** (*SAS ALPHA DEMO INDUSTRIE* : nom, chiffres et fiche d'identité inventés). Aucune donnée d'entreprise réelle n'est publiée. Voir [docs/demo-data-notice.md](docs/demo-data-notice.md).
 
-En France, les entreprises déposent leurs comptes sur des formulaires fiscaux normalisés, la liasse fiscale. Chaque ligne y porte un code officiel à deux caractères (par exemple **FL** pour le chiffre d'affaires net, **DL** pour les capitaux propres, **HN** pour le résultat). AnaDeal Fin s'appuie sur ces codes comme sur des ancres : une fois un montant rattaché à son code, il peut être classé, contrôlé et analysé de façon homogène, quels que soient l'entreprise et le logiciel comptable qui a produit le PDF.
+<table>
+<tr>
+<td width="38%" valign="top">
 
-## Fonctionnalités développées
+**Écran d'ouverture**
 
-**Extraction documentaire**
+<img src="assets/opening.gif" alt="Animation d'ouverture : la pièce AnaDeal tourne en 3D, accroche la lumière, puis le nom apparaît">
 
-* Import de fichiers PDF financiers.
-* Repérage automatique des formulaires 2050 (actif), 2051 (passif), 2052 et 2053 (compte de résultat).
-* Lecture des PDF natifs à partir de leur texte, avec les coordonnées de chaque mot.
-* Détection des traits des tableaux et construction d'une **grille de cellules virtuelles** : chaque page devient un tableau, comme une feuille Excel.
+</td>
+<td width="62%" valign="top">
 
-**Rattachement, contrôles et analyse**
+**Accueil : on dépose un document, tout le reste est local**
 
-* Chaque montant est rattaché à son code Cerfa, avec des garde‑fous (ordre officiel des codes, signalement des lectures douteuses).
-* 24 contrôles de cohérence : sous‑totaux, totaux, *actif = passif*, *résultat du bilan = résultat du compte de résultat*.
-* Écran de validation : l'analyste peut vérifier et corriger chaque montant extrait.
-* Indicateurs : chiffre d'affaires, EBE, marges, résultat net, capitaux propres, dette financière nette, levier, BFR en jours de chiffre d'affaires.
+<img src="assets/home.jpg" alt="Page d'accueil avec la pièce AnaDeal, la zone de dépôt et les quatre étapes">
 
-**Export Excel**
+</td>
+</tr>
+</table>
 
-* Classeur généré avec des formules actives, sans résultat figé.
-* Onglets : données de la liasse (saisies modifiables), table de correspondance, bilan et compte de résultat normalisés, contrôles, indicateurs clés et pages PDF quadrillées.
-* Une seule table de correspondance (code Cerfa vers poste normalisé), partagée par l'application et par le classeur.
+**Tableau de bord : l'entreprise au premier coup d'œil**
 
-**Expérimental : PDF scannés (OCR)**
+<img src="assets/dashboard.jpg" alt="Tableau de bord : fiche d'identité, comptes déposés au greffe, indicateurs clés, activité, fourchette de valorisation, position sectorielle, messages clés et points de vigilance">
 
-* La lecture des documents scannés est en cours de développement, d'abord avec Tesseract, puis avec une intégration d'Apple Vision sur macOS.
-* Les premiers essais sur une liasse scannée ont permis de reconnaître les formulaires et le quadrillage, mais la lecture des montants et leur rattachement aux codes Cerfa **ne sont pas encore fiables**. Cette fonctionnalité n'est pas présentée comme validée.
+Fiche d'identité et comptes déposés · six indicateurs clés · activité et marges · fourchette de valeur par méthode · position dans les quartiles du secteur · messages clés et points de vigilance.
 
-## Captures d'écran
+**Livrables**
 
-> Toutes les captures proviennent de l'application réelle, exécutée en local sur une **liasse entièrement fictive** créée pour cette vitrine (*SAS ALPHA DEMO INDUSTRIE*, société et montants inventés). Aucune donnée d'entreprise réelle n'est publiée. Voir [docs/demo-data-notice.md](docs/demo-data-notice.md).
+<img src="assets/deliverables.jpg" alt="Livrables : présentation PowerPoint, note d'analyse A4 en PDF et modèle Excel">
 
-**1. Lecture de la liasse**
+Couverture et intercalaires sombres, pages de contenu claires, Times New Roman partout. Chaque section présente son tableau, son graphique et la lecture de l'analyste.
 
-<img src="assets/extraction.png" alt="Écran d'extraction avec les montants rattachés aux codes Cerfa et surlignés sur le PDF">
+## Fonctionnement
 
+<img src="assets/workflow-fr.jpg" alt="Chaîne de traitement : états financiers, lecture et contrôles, analyse financière, référentiels, valorisation, livrables">
 
-① Formulaires repérés automatiquement · ② Nombre de montants à vérifier · ③ Montants rattachés à leur code Cerfa, modifiables · ④ Page d'origine avec chaque cellule lue surlignée (vert : lue et rattachée, orange : à vérifier)
+## Principes de conception
 
-**2. Contrôles de cohérence**
+- **Signaler, jamais deviner.** Un montant non lu vaut *n.d.*, et tout indicateur qui en dépend affiche *n.d.* lui aussi. Une case vide sur le formulaire est enregistrée comme une case vide, ce qui n'est pas la même chose.
+- **Tout est traçable.** Chaque chiffre garde le lien vers son formulaire, son code de ligne et sa page ; chaque donnée de marché garde sa source et sa date.
+- **Des formules, pas de chiffres en dur.** Le modèle Excel se recalcule quand une saisie change ; les paramètres sont regroupés dans un onglet d'hypothèses. Ses valeurs sont comparées à celles de LibreOffice dans les tests.
+- **Calcul exact.** Arithmétique décimale avec arrondis explicites, comme en comptabilité.
+- **Confidentiel par construction.** Les documents sont lus sur le poste de l'analyste (OCR local). Seules des données publiques sont interrogées (taux de marché, statistiques sectorielles, et le numéro SIREN quand l'utilisateur demande la fiche d'identité). Aucun document financier n'est envoyé à un service ou à une IA externe.
+- **Un commentaire rédigé par règles.** L'analyse écrite est produite par des règles explicites et testées à partir des chiffres calculés : le même dossier donne toujours le même texte.
 
-<img src="assets/checks.png" alt="24 contrôles de cohérence, tous réussis sur le fichier de démonstration">
-
-
-① Synthèse des 24 contrôles · ② Chaque contrôle écrit avec les codes Cerfa (ex. `GG = FR-GF`) · ③ Résultat, avec une tolérance liée à l'arrondi de chaque ligne à l'euro
-
-**3. Indicateurs et export Excel**
-
-<img src="assets/dashboard.png" alt="Indicateurs financiers clés calculés depuis la liasse">
-
-
-① EBE et marge · ② Levier (dette nette / EBE) · ③ Téléchargement du modèle Excel en formules
-
-**4. Modèle Excel en formules**
-
-<img src="assets/excel-model.png" alt="Onglet compte de résultat normalisé du classeur exporté, avec sa formule SUMIFS">
-
-
-Onglet « CR » du classeur exporté. La cellule sélectionnée affiche la vraie formule : elle additionne les lignes de la liasse via la table de correspondance commune. Valeurs affichées après recalcul.
-
-**5. Quadrillage libre de n'importe quelle page**
-
-<img src="assets/grid.png" alt="Page PDF transformée en grille de cellules et sa vue tableur">
-
-
-① Cellules détectées sur la page · ② Vue tableur de la même page, exportable en CSV · ③ Méthode de détection (traits du tableau ou alignement du texte)
-
-## Exemple de processus d'analyse
-
-<img src="assets/workflow.png" alt="Chaîne de traitement : PDF financier, extraction, rattachement Cerfa, contrôles, indicateurs, export Excel">
-
-1. **Import** de la liasse au format PDF.
-2. **Extraction** : les formulaires sont repérés, chaque page devient une grille de cellules.
-3. **Rattachement** : chaque montant est relié à son code Cerfa et à un poste normalisé.
-4. **Contrôles** : 24 vérifications valident la lecture. Tout montant douteux est signalé.
-5. **Validation** : l'analyste compare les montants signalés avec l'extrait du PDF et les corrige si besoin.
-6. **Indicateurs** : marges, dette, levier et BFR sont calculés.
-7. **Export** : le modèle Excel est téléchargé, prêt pour les retraitements et les projections.
-
-Sur la liasse fictive de démonstration : 4 formulaires repérés, 98 montants lus, 24 contrôles sur 24 réussis, aucun montant à vérifier.
-
-## Technologies utilisées
+## Technologies
 
 | Domaine | Outils |
 |---|---|
-| Langage et interface | Python, Streamlit |
-| Données | pandas, NumPy |
-| Lecture des PDF | pdfplumber (texte et coordonnées), pypdfium2 (rendu des pages) |
-| Détection des tableaux | OpenCV, Pillow |
-| OCR (expérimental) | Tesseract via pytesseract, Apple Vision via PyObjC sur macOS |
-| Livrables | Classeurs Excel générés avec openpyxl |
+| Langage et interface | Python 3.13, Streamlit, Altair |
+| Données et calculs | pandas, arithmétique décimale, contrat de données versionné entre lecture et analyse |
+| Lecture des documents | pdfplumber, pypdfium2, OpenCV, Tesseract (modèle local), Apple Vision sur macOS |
+| Livrables | openpyxl (Excel en formules), python‑pptx (PowerPoint), reportlab (PDF) |
+| Données publiques | API de données de la BCE, jeux de données Damodaran, fascicules sectoriels de la Banque de France, API Recherche d'entreprises |
+| Qualité | 186 tests automatisés : lecture, contrôles, moteur financier, livrables, données de marché, interface |
 
-## Architecture simplifiée
+Le code source est conservé dans un dépôt privé.
 
-```text
-app.py                      Interface Streamlit (extraction, contrôles, indicateurs, quadrillage libre)
-engine/
-├── pdf_grid.py             Lecture des PDF, détection des traits, grille de cellules virtuelles
-├── cerfa.py                Repérage des formulaires et rattachement des montants aux codes Cerfa
-├── controls.py             Contrôles de cohérence et indicateurs financiers
-└── excel_export.py         Classeur Excel piloté par des formules
-data/
-└── cerfa_mapping.csv       Référentiel unique : code Cerfa, libellé, poste normalisé
-```
+## État actuel
 
-Choix de conception : chaque règle est écrite une seule fois (les contrôles sont des expressions de codes Cerfa, réutilisées en Python et en formules Excel), la table de correspondance est l'unique source de vérité, et l'outil **signale plutôt qu'il ne devine**. Le code source est conservé dans un dépôt privé.
-
-## État actuel du développement
-
-| Composant | Statut |
+| Composant | État |
 |---|---|
-| Liasses en PDF natif, formulaires 2050 à 2053 | ✅ Opérationnel |
-| Rattachement aux codes Cerfa et 24 contrôles | ✅ Opérationnel |
-| Vérification et correction des montants extraits | ✅ Opérationnel |
-| Indicateurs comptables (EBE, dette nette, BFR) | ✅ Opérationnel |
-| Export Excel en formules | ✅ Opérationnel |
-| PDF scannés (OCR) | 🟠 Expérimental, pas encore fiable |
-| EBITDA ajusté, dette nette retraitée, BFR normatif | 🔲 Prévu (V0.3) |
+| Liasses PDF natives, formulaires 2050 à 2053 et 2033, exercice et exercice précédent | ✅ Opérationnel |
+| Liasses scannées (OCR local) | 🟡 Opérationnel sur les fichiers testés, en cours de fiabilisation |
+| Contrôles de cohérence, revue et correction des montants | ✅ Opérationnel |
+| Analyse financière : SIG, EBE et EBITDA, BFR, dette nette, cash, QoE, ratios | ✅ Opérationnel |
+| Comparaison sectorielle, bêtas sectoriels, données de marché | ✅ Opérationnel |
+| Valorisation : multiples, DCF avec sensibilité, actif net comptable | ✅ Opérationnel |
+| Modèle Excel, présentation PowerPoint, note d'analyse PDF | ✅ Opérationnel |
+| Rapports annuels et états financiers en format libre | 🔲 Prévu |
 
-Tests réalisés : une liasse fictive construite pour cette vitrine (98 montants, 24 contrôles sur 24) et une liasse réelle en PDF natif, restée confidentielle (formulaires reconnus, 94 montants extraits, classeur Excel généré et ouvert sur macOS). L'application fonctionne en local ; elle n'est pas déployée en ligne.
+L'application tourne en local sur macOS ; elle n'est pas déployée en ligne. Elle a été testée sur un dossier fictif et sur plusieurs liasses réelles, qui restent confidentielles.
 
 ## Feuille de route
 
-**V0.2 · Prototype actuel**
+**Prochaines étapes**
+- Formulaire des immobilisations (2054) pour lire les investissements réels.
+- Rapports annuels et comptes annuels en format libre, pas seulement les liasses.
+- Tendances sur plusieurs exercices et projections avec scénarios.
 
-* Extraction des liasses fiscales françaises (PDF natifs).
-* Contrôles de cohérence.
-* Export Excel.
-* OCR expérimental pour les PDF scannés.
+**Pour les étudiants et jeunes diplômés**
+- Un mode guidé qui explique chaque indicateur et chaque étape de la valorisation.
+- Interface et livrables en anglais.
 
-**V0.3 · Retraitements financiers** *(prévu)*
+**Pour les professionnels, un jour**
+- Déploiement en ligne avec comptes sécurisés.
+- Modules dédiés au crédit, au leasing et aux transaction services.
+- Comptes consolidés et états financiers internationaux.
 
-* EBITDA ajusté (quality of earnings).
-* Dette nette retraitée (éléments assimilés à de la dette).
-* BFR normatif.
-* Retraitements documentés et validés par l'analyste.
-* Extension à d'autres formulaires et annexes.
-
-**Évolutions futures** *(non disponibles aujourd'hui)*
-
-* Import de comptes annuels non structurés.
-* États financiers consolidés et internationaux.
-* Modélisation financière dynamique, prévisions et scénarios.
-* Valorisation d'entreprises.
-* Modules spécialisés Crédit, Crédit‑bail et Transaction Services.
-* Tableaux de bord pédagogiques pour les non‑spécialistes.
-* Assistant IA d'aide à l'analyse et à la vérification.
-
-## Présentation du développeur
+## Qui suis-je
 
 **Cédric SENAH · Finance Guy**
 
-Master en finance (Montpellier Business School). Parcours en analyse financière et en risque de crédit, avec une expérience du financement d'entreprises et du crédit‑bail. AnaDeal Fin est né de cette expérience : les mêmes étapes manuelles répétées à chaque dossier, et la conviction qu'elles peuvent être automatisées sans renoncer à la rigueur, à la traçabilité ni au jugement de l'analyste.
-
-Le projet associe une expertise métier (lecture des liasses, cohérence comptable, analyse crédit et transactionnelle) au développement Python, à la structuration des données et à la conception d'un outil pensé pour ses utilisateurs.
+Master en finance de Montpellier Business School (Programme Grande École), avec une expérience en analyse financière et en financement des entreprises. Je construis AnaDeal seul, de la lecture des comptes jusqu'au design des livrables, pour réunir ce que je connais du métier d'analyste et ce que le code peut lui apporter : la vitesse et la constance, sans renoncer à la rigueur, à la traçabilité ni au jugement.
 
 ## Contact
 
-* LinkedIn : [cédric-senah](https://www.linkedin.com/in/c%C3%A9dric-senah-061407206)
-* E‑mail : [cedric.senah@gmail.com](mailto:cedric.senah@gmail.com)
-* GitHub : [cedricsenah-hue](https://github.com/cedricsenah-hue)
+- LinkedIn : [cédric-senah](https://www.linkedin.com/in/c%C3%A9dric-senah-061407206)
+- E‑mail : [cedric.senah@gmail.com](mailto:cedric.senah@gmail.com)
+- GitHub : [cedricsenah-hue](https://github.com/cedricsenah-hue)
 
 ---
 
-<sub>AnaDeal Fin est un projet personnel en cours de développement, et non un produit ou une société commerciale. Toutes les données présentées dans ce dépôt sont fictives. Les numéros de formulaires et les codes de lignes Cerfa sont des références publiques de l'administration fiscale française ; aucun logo officiel n'est utilisé.</sub>
+<sub>AnaDeal est un projet professionnel personnel en développement, ni un produit commercial ni une société. Toutes les données présentées dans ce dépôt sont fictives. Les numéros de formulaires et codes de lignes sont des références publiques de l'administration fiscale ; les données de la Banque de France, de la BCE et de Damodaran sont citées comme sources et ne sont pas redistribuées ici. Aucun logo officiel n'est utilisé.</sub>

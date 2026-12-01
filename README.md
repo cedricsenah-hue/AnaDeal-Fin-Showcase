@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="AnaDeal Fin, from financial PDFs to verified, analysis-ready data" width="100%">
+  <img src="assets/banner.jpg" alt="AnaDeal, analysis and valuation: from financial statements to an analyst-grade valuation note" width="100%">
 </p>
 
 <p align="center">
@@ -7,202 +7,137 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-prototype%20V0.2-E0A83A?style=flat-square" alt="Status: prototype V0.2">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-0B1626?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Streamlit-web%20app-0B1626?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/pandas-data-0B1626?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
-  <img src="https://img.shields.io/badge/OpenCV-table%20detection-0B1626?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV">
-  <img src="https://img.shields.io/badge/Excel-formula--driven%20export-0B1626?style=flat-square" alt="Excel">
+  <img src="https://img.shields.io/badge/status-in%20development%20(V0.3)-C9A227?style=flat-square" alt="Status: in development, V0.3">
+  <img src="https://img.shields.io/badge/Python-3.13-0B1422?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Streamlit-web%20app-0B1422?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/tests-186%20automated-0B1422?style=flat-square" alt="186 automated tests">
+  <img src="https://img.shields.io/badge/processing-100%25%20local-0B1422?style=flat-square" alt="100% local processing">
   <img src="https://img.shields.io/badge/source-private-5B6B80?style=flat-square" alt="Source code: private">
 </p>
 
-# AnaDeal Fin
+# AnaDeal
 
-**AnaDeal Fin is a personal project: a financial analysis application that turns French corporate tax returns (PDF) into verified, structured data, consistency checks, first financial indicators and a formula‑driven Excel model.**
+**AnaDeal is a financial analysis and valuation application. It reads a company's financial statements, checks them, analyses them, benchmarks them against the company's sector and the market, values the company, and writes the result up as a professional Excel model, a PowerPoint deck and an A4 analysis note.**
 
-It automates the repetitive part of financial analysis (re‑keying figures from PDFs, re‑checking totals) while keeping the analyst in control: every amount is traceable to its source, and every uncertain reading is flagged rather than guessed.
+It is a professional project I am building on my own, **Cédric Senah**. The idea comes from my experience in financial analysis: the first hours of every file go into retyping statements, rebuilding the same tables and checking totals, before any real thinking starts. AnaDeal automates that part and keeps the analyst in charge of the judgement.
 
-> **What works today:** extraction of native PDF tax returns (forms 2050 to 2053), Cerfa code mapping, 24 consistency checks, indicators, Excel export.
-> **What is experimental:** scanned PDFs (OCR). **What is planned:** everything listed in the [roadmap](#roadmap).
+> **Who it is for.** First, **finance students and young graduates** who want to learn and practise financial analysis and valuation on real‑format statements: every step is visible, every figure stays a live formula in Excel, and the written commentary explains the reasoning. Then, one day, **professionals**: credit and leasing analysts, transaction services, corporate finance, accountants and investors.
 
 ---
 
 ## Contents
-[Value proposition](#value-proposition) · [The business problem](#the-business-problem) · [Features](#features-developed) · [Screenshots](#screenshots) · [Example workflow](#example-analysis-workflow) · [Tech stack](#tech-stack) · [Architecture](#simplified-architecture) · [Status](#current-status) · [Roadmap](#roadmap) · [About](#about-the-developer) · [Contact](#contact)
+[What it does](#what-it-does) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Principles](#design-principles) · [Tech stack](#tech-stack) · [Status](#current-status) · [Roadmap](#roadmap) · [About me](#about-me) · [Contact](#contact)
 
 ---
 
-## Value proposition
+## What it does
 
-| For the analyst | How AnaDeal Fin helps |
+| Step | What AnaDeal does |
 |---|---|
-| **Speed** | Figures from the four main tax return forms are read automatically instead of being re‑keyed by hand. |
-| **Reliability** | 24 accounting consistency checks run before any calculation. A misread figure breaks a total and is caught. |
-| **Traceability** | Each amount is linked to its official form code and its page, and highlighted on the original document. |
-| **Control** | Uncertain readings are flagged, shown next to the PDF excerpt and can be corrected; everything recomputes instantly. |
-| **Usable output** | The Excel export is fully formula‑driven: change an input and the balance sheet, P&L, checks and ratios update. |
-
-## The business problem
-
-In credit analysis, leasing, transaction services or corporate finance, the first hours of a file are often spent on low‑value work: retyping financial statements from PDFs into a spreadsheet, rebuilding the balance sheet and P&L, then checking that totals still add up.
-
-In France, companies file their accounts on standardised tax forms (the *liasse fiscale*). Each line of these forms carries an official two‑character code (for example **FL** for net revenue, **DL** for total equity, **HN** for net income). AnaDeal Fin uses these codes as anchors: once an amount is attached to its code, it can be mapped, checked and analysed in a consistent way, whatever the company or the accounting software that produced the PDF.
-
-## Features developed
-
-**Document extraction**
-
-- Import of financial PDF files.
-- Automatic detection of forms 2050 (assets), 2051 (liabilities), 2052 and 2053 (income statement).
-- Reading of native PDFs from their embedded text, with the coordinates of every word.
-- Detection of table lines and construction of a **virtual cell grid**: each page becomes a spreadsheet‑like table.
-
-**Mapping, checks and analysis**
-
-- Each amount is attached to its Cerfa code, with safeguards (official code order, flags on doubtful readings).
-- 24 consistency checks: subtotals, totals, *assets = liabilities*, *balance sheet net income = P&L net income*.
-- Review screen: the analyst can verify and correct any extracted amount.
-- Indicators: revenue, reported EBITDA (*EBE*), margins, net income, equity, net financial debt, leverage, working capital in days of revenue.
-
-**Excel export**
-
-- Workbook generated with live formulas, no hard‑coded results.
-- Sheets: tax return data (editable inputs), mapping table, normalised balance sheet and P&L, checks, key indicators, and the gridded PDF pages.
-- One single mapping table (Cerfa code → normalised line item) shared by the application and the workbook.
-
-**Experimental: scanned PDFs (OCR)**
-
-- Scanned documents are under development, first with Tesseract, then with an Apple Vision integration on macOS.
-- First tests on a scanned tax return detected the forms and the table grid, but the reading of amounts and their matching to Cerfa codes are **not yet reliable**. This feature is not presented as validated.
+| **Read** | Reads French tax returns, the most standardised financial statements available for French SMEs (forms 2050 to 2053 and the simplified 2033 forms), native or scanned, for the current and the previous year. Annual reports in free format are next on the roadmap. |
+| **Check** | Ties every amount to its source line, then checks subtotals, assets = liabilities and net income before any calculation. An amount that could not be read stays *n.d.*, never a silent zero. |
+| **Analyse** | P&L breakdown with EBE and EBITDA kept distinct, functional balance sheet, working capital (DSO, DIO, DPO, cash conversion cycle), net debt and adjusted net debt, cash flow bridge, quality of earnings, ratios. |
+| **Benchmark** | Places the company within its sector quartiles (Banque de France data by NAF code), uses sector betas and market data (ECB rates, Damodaran risk premium), every input dated and sourced. Pulls the company's public identity card (address, legal form, directors, filed accounts) from the official French registry. |
+| **Value** | EBITDA multiples, five‑year DCF with a sensitivity table, book value floor, and a value range for the shares. |
+| **Deliver** | A formula‑driven Excel model (15 sheets), a 17‑slide PowerPoint deck and an A4 analysis note in PDF, with written commentary on every section: key messages, red flags and recommended due diligence. |
 
 ## Screenshots
 
-> All screenshots come from the real application running locally, on a **fictitious tax return** created for this showcase (*SAS ALPHA DEMO INDUSTRIE*, invented company and figures). No real company data is published. See [docs/demo-data-notice.md](docs/demo-data-notice.md).
-> The interface is currently in French.
+> Every visual below comes from the real application, run locally on a **fictitious company** (*SAS ALPHA DEMO INDUSTRIE*: invented name, figures and identity card). No real company data is published. See [docs/demo-data-notice.md](docs/demo-data-notice.md). The interface is in French.
 
-**1. Tax return extraction**
+<table>
+<tr>
+<td width="38%" valign="top">
 
-<img src="assets/extraction.png" alt="Extraction screen with amounts attached to Cerfa codes and highlighted on the PDF">
+**Opening screen**
 
+<img src="assets/opening.gif" alt="Opening animation: the AnaDeal coin spins in 3D, catches the light, then the name appears">
 
-① Forms detected automatically in the document · ② Number of amounts flagged for review · ③ Amounts attached to their Cerfa code, editable · ④ Original page with every extracted cell highlighted (green: read and attached, orange: to review)
+</td>
+<td width="62%" valign="top">
 
-**2. Consistency checks**
+**Home: drop a document, everything else is local**
 
-<img src="assets/checks.png" alt="24 consistency checks, all passed on the demo file">
+<img src="assets/home.jpg" alt="Home page with the AnaDeal coin, the drop zone and the four steps">
 
+</td>
+</tr>
+</table>
 
-① Summary of the 24 checks · ② Each check written with Cerfa codes (e.g. `GG = FR-GF`) · ③ Result, with a tolerance for the rounding of each line to the euro
+**Dashboard: the company at a glance**
 
-**3. Indicators and Excel export**
+<img src="assets/dashboard.jpg" alt="Dashboard: identity card, accounts filed with the registry, key indicators, activity, valuation range, sector position, key messages and red flags">
 
-<img src="assets/dashboard.png" alt="Key financial indicators computed from the tax return">
+Identity card and filed accounts · six key indicators · activity and margins · valuation range by method · position within the sector quartiles · key messages and red flags.
 
+**Deliverables**
 
-① Reported EBITDA and margin · ② Leverage (net debt / EBITDA) · ③ Download of the formula‑driven Excel model
+<img src="assets/deliverables.jpg" alt="Deliverables: PowerPoint deck, A4 analysis note in PDF and Excel model">
 
-**4. Excel model (formula‑driven)**
+Dark cover and section dividers, clear content pages, Times New Roman throughout. Each section shows its table, its chart and the analyst's reading.
 
-<img src="assets/excel-model.png" alt="Normalised P&L sheet of the exported workbook, with its SUMIFS formula">
+## How it works
 
+<img src="assets/workflow.jpg" alt="Pipeline: financial statements, reading and checks, financial analysis, benchmarks, valuation, deliverables">
 
-Normalised P&L sheet of the exported workbook. The selected cell shows the real formula: it sums the tax return lines through the shared mapping table. Values shown after recalculation.
+## Design principles
 
-**5. Free gridding of any PDF page**
-
-<img src="assets/grid.png" alt="PDF page turned into a grid of cells and its spreadsheet view">
-
-
-① Cells detected on the page · ② Spreadsheet view of the same page, exportable to CSV · ③ Detection method (table lines or text alignment)
-
-## Example analysis workflow
-
-<img src="assets/workflow.png" alt="Processing pipeline: Financial PDF, document extraction, Cerfa mapping, consistency checks, financial indicators, Excel export">
-
-1. **Upload** the tax return PDF.
-2. **Extraction**: the forms are located, each page is turned into a grid of cells.
-3. **Mapping**: each amount is attached to its Cerfa code and to a normalised line item.
-4. **Checks**: 24 controls verify the reading. Any doubtful amount is flagged.
-5. **Review**: the analyst compares flagged amounts with the PDF excerpt and corrects them if needed.
-6. **Indicators**: margins, debt, leverage and working capital are computed.
-7. **Export**: the Excel model is downloaded, ready for adjustments and projections.
-
-On the fictitious demo file: 4 forms detected, 98 amounts extracted, 24/24 checks passed, 0 amounts to review.
+- **Flag, never guess.** An unread amount is *n.d.* and every indicator that depends on it shows *n.d.* too. An empty box on the form is recorded as an empty box, which is not the same thing.
+- **Everything traceable.** Each figure keeps a link to its form, line code and page; each market input keeps its source and date.
+- **Live formulas, no hard numbers.** The Excel model recomputes when an input changes; parameters sit in one assumptions sheet. Its values are checked against LibreOffice in the tests.
+- **Exact arithmetic.** Decimal calculations with explicit rounding, as in accounting.
+- **Confidential by design.** Documents are read on the analyst's own computer (local OCR). Only public data is fetched (market rates, sector statistics, and the company's registry number when the user asks for its identity card). No financial document is ever sent to an external service or AI.
+- **Commentary by rules.** The written analysis is produced by explicit, testable rules from the computed figures, so the same file always gives the same text.
 
 ## Tech stack
 
 | Area | Tools |
 |---|---|
-| Language and interface | Python, Streamlit |
-| Data | pandas, NumPy |
-| PDF reading | pdfplumber (text and coordinates), pypdfium2 (page rendering) |
-| Table detection | OpenCV, Pillow |
-| OCR (experimental) | Tesseract via pytesseract, Apple Vision via PyObjC on macOS |
-| Deliverables | Excel workbooks generated with openpyxl |
+| Language and interface | Python 3.13, Streamlit, Altair |
+| Data and calculations | pandas, Decimal arithmetic, a versioned data contract between reading and analysis |
+| Document reading | pdfplumber, pypdfium2, OpenCV, Tesseract (local model), Apple Vision on macOS |
+| Deliverables | openpyxl (Excel with formulas), python‑pptx (PowerPoint), reportlab (PDF) |
+| Public data | ECB data API, Damodaran datasets, Banque de France sector booklets, French company registry API |
+| Quality | 186 automated tests: reading, checks, financial engine, deliverables, market data, interface |
 
-## Simplified architecture
-
-```text
-app.py                      Streamlit interface (extraction, checks, indicators, free gridding)
-engine/
-├── pdf_grid.py             PDF reading, table line detection, virtual cell grid
-├── cerfa.py                Form detection and attachment of amounts to Cerfa codes
-├── controls.py             Consistency checks and financial indicators
-└── excel_export.py         Formula-driven Excel workbook
-data/
-└── cerfa_mapping.csv       Single reference table: Cerfa code → label → normalised line item
-```
-
-Design choices: rules are written once (checks are expressions of Cerfa codes, reused both in Python and as Excel formulas), the mapping table is the single source of truth, and the tool **flags rather than guesses**. The source code is kept in a private repository.
+The source code is kept in a private repository.
 
 ## Current status
 
 | Component | Status |
 |---|---|
-| Native PDF tax returns, forms 2050 to 2053 | ✅ Operational |
-| Cerfa code mapping and 24 consistency checks | ✅ Operational |
-| Review and correction of extracted amounts | ✅ Operational |
-| Reported indicators (EBITDA, net debt, working capital) | ✅ Operational |
-| Formula‑driven Excel export | ✅ Operational |
-| Scanned PDFs (OCR) | 🟠 Experimental, not reliable yet |
-| Adjusted EBITDA, adjusted net debt, normative working capital | 🔲 Planned (V0.3) |
+| Native PDF tax returns, forms 2050 to 2053 and 2033, current and prior year | ✅ Operational |
+| Scanned tax returns (local OCR) | 🟡 Operational on the files tested, still being hardened |
+| Consistency checks, review and correction of amounts | ✅ Operational |
+| Financial analysis: SIG, EBE and EBITDA, working capital, net debt, cash, QoE, ratios | ✅ Operational |
+| Sector benchmark, sector betas, market data | ✅ Operational |
+| Valuation: multiples, DCF with sensitivity, book value | ✅ Operational |
+| Excel model, PowerPoint deck, PDF analysis note | ✅ Operational |
+| Annual reports and free‑format statements | 🔲 Planned |
 
-Tests performed: a fictitious tax return built for this showcase (98 amounts, 24/24 checks) and a real native tax return, kept confidential (forms recognised, 94 amounts extracted, Excel workbook generated and opened on macOS). The application runs locally; it is not deployed online.
+The application runs locally on macOS; it is not deployed online. It has been tested on a fictitious file and on several real tax returns, which are kept confidential.
 
 ## Roadmap
 
-**V0.2 · Current prototype**
+**Next**
+- Fixed assets form (2054) to read real capital expenditure.
+- Annual reports and annual accounts in free format, not only tax returns.
+- Multi‑year trends and projections with scenarios.
 
-- Extraction of French tax returns (native PDFs).
-- Consistency checks.
-- Excel export.
-- Experimental OCR for scanned PDFs.
+**For students and young graduates**
+- A guided mode that explains each indicator and each step of the valuation.
+- English interface and deliverables.
 
-**V0.3 · Financial adjustments** *(planned)*
-
-- Adjusted EBITDA (quality of earnings).
-- Adjusted net debt (debt‑like items).
-- Normative working capital.
-- Adjustments documented and validated by the analyst.
-- More forms and appendices.
-
-**Future developments** *(not available today)*
-
-- Import of unstructured annual accounts.
+**For professionals, one day**
+- Online deployment with secure accounts.
+- Modules for credit, leasing and transaction services.
 - Consolidated and international financial statements.
-- Dynamic financial modelling, forecasts and scenarios.
-- Company valuation.
-- Dedicated modules for credit, leasing and transaction services.
-- Educational dashboards for non‑specialists.
-- AI assistant to support analysis and verification.
 
-## About the developer
+## About me
 
 **Cédric SENAH · Finance Guy**
 
-MSc in Finance (Montpellier Business School). Background in financial analysis and credit risk, with experience in corporate financing and leasing. AnaDeal Fin was born from that experience: the same manual steps repeated on every file, and the conviction that they can be automated without giving up rigour, traceability or the analyst's judgement.
-
-The project combines business expertise (reading tax returns, accounting consistency, credit and deal analysis) with Python development, data structuring and the design of a tool built for its users.
+MSc in Finance from Montpellier Business School, with experience in financial analysis and corporate financing. I build AnaDeal on my own, from the reading of the statements to the design of the deliverables, to bring together what I know of the analyst's job and what code can do for it: speed and consistency, without giving up rigour, traceability or judgement.
 
 ## Contact
 
@@ -212,4 +147,4 @@ The project combines business expertise (reading tax returns, accounting consist
 
 ---
 
-<sub>AnaDeal Fin is a personal project in development, not a commercial product or company. All data shown in this repository is fictitious. Cerfa form numbers and line codes are public references of the French tax administration; no official logo is used.</sub>
+<sub>AnaDeal is a personal professional project in development, not a commercial product or a company. All data shown in this repository is fictitious. Tax form numbers and line codes are public references of the French tax administration; Banque de France, ECB and Damodaran data are cited as sources and are not redistributed here. No official logo is used.</sub>
