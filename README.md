@@ -19,7 +19,7 @@
 
 **AnaDeal is a financial analysis and valuation application. It reads a company's financial statements, checks them, analyses them, benchmarks them against the company's sector and the market, values the company, and writes the result up as a professional Excel model, a PowerPoint deck and an A4 analysis note.**
 
-It is a professional project I am building on my own, **Cédric Senah**. The idea comes from my experience in financial analysis: the first hours of every file go into retyping statements, rebuilding the same tables and checking totals, before any real thinking starts. AnaDeal automates that part and keeps the analyst in charge of the judgement.
+It is a professional project I am building on my own. The idea comes from my experience in financial analysis: the first hours of every file go into retyping statements, rebuilding the same tables and checking totals, before any real thinking starts. AnaDeal automates that part and keeps the analyst in charge of the judgement.
 
 > **Who it is for.** First, **finance students and young graduates** who want to learn and practise financial analysis and valuation on real‑format statements: every step is visible, every figure stays a live formula in Excel, and the written commentary explains the reasoning. Then, one day, **professionals**: credit and leasing analysts, transaction services, corporate finance, accountants and investors.
 
