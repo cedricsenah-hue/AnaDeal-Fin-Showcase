@@ -19,7 +19,7 @@
 
 **AnaDeal est une application d'analyse financière et de valorisation. Elle lit les états financiers d'une entreprise, les contrôle, les analyse, les compare à son secteur et au marché, valorise l'entreprise, puis rédige le tout sous forme de livrables professionnels : un modèle Excel, une présentation PowerPoint et une note d'analyse A4.**
 
-C'est un projet professionnel que je construis seul, **Cédric Senah**. L'idée vient de mon expérience en analyse financière : les premières heures de chaque dossier partent dans la ressaisie des comptes, la reconstruction des mêmes tableaux et la vérification des totaux, avant que la vraie réflexion commence. AnaDeal automatise cette partie et laisse le jugement à l'analyste.
+C'est un projet professionnel que je construis seul. L'idée vient de mon expérience en analyse financière : les premières heures de chaque dossier partent dans la ressaisie des comptes, la reconstruction des mêmes tableaux et la vérification des totaux, avant que la vraie réflexion commence. AnaDeal automatise cette partie et laisse le jugement à l'analyste.
 
 > **Pour qui.** D'abord pour les **étudiants et jeunes diplômés en finance** qui veulent apprendre et pratiquer l'analyse financière et la valorisation sur des comptes au format réel : chaque étape est visible, chaque chiffre reste une formule vivante dans Excel, et le commentaire rédigé explique le raisonnement. Ensuite, un jour, pour les **professionnels** : analystes crédit et leasing, transaction services, corporate finance, experts‑comptables et investisseurs.
 
